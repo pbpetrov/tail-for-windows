@@ -1,0 +1,44 @@
+TAIL FOR WINDOWS - VALIDATION RECORD
+Date: 2026-12-02 (America/Chicago)
+Source manifest SHA-256: A2AFC50CDBD9062E4C9454AD98253F559FCC39FFAA87E0F900E4ECA0FF3C12D8
+Executable SHA-256: B51F4786DF0ECA60F37DAF69E9BECEA858003883C7D0E72EC569E8AA41D611BA
+
+BUILD
+.NET SDK 10.0.201 on Windows x64 (Windows version reported by dotnet: 10.0.26300).
+Initial Release build: succeeded, 0 warnings and 0 errors.
+Final self-contained Windows x64 single-file publish: exit 0; see publish.txt.
+Command: dotnet publish TailForWindows.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=None
+
+HEADLESS CHECKS
+Final result: 23 passed, 0 failed. No windows shown by the check runner.
+See headless-checks.txt for individual results.
+Covers initial tail, appended text, file types, UTF-8/16/32, partial Unicode writes,
+initially empty files, truncation, regrowth, same-size rewrite, rename rotation,
+missing-file recovery, exclusive-lock recovery, bounded large reads and bursts,
+retention bounds, literal case-insensitive rules, overlap priority, separate colors,
+and WPF open/pause/resume/search/rule rendering including newly appended colored text.
+
+VISIBLE WALKTHROUGH OF THE PACKAGED EXECUTABLE
+Used the native Browse dialog to open the synthetic work/demo.log fixture.
+Observed 11 buffer lines including plain log, JSON, XML and C# text; status Following.
+Opened Highlight words, entered error and warning, and changed warning from Orange
+using the color dropdown to Purple. Applied both rules.
+Observed ERROR/error colored red, WARNING/warning colored purple, including the
+JSON, XML and code lines. Main window and dialog controls were visible at the
+default sizes; no overlapping content was observed in those screenshots.
+The app was left open on the synthetic sample with these session-only rules.
+
+EARLIER RESULTS AND DISPOSITION
+Initial run: 21 passed, 1 failed. The headless harness lacked WPF's dispatcher
+synchronization context. Corrected the harness to install that context.
+Second run: 21 passed, 1 failed. Recovery asserted before an in-flight timer poll
+completed. Changed it to a bounded wait for actual displayed content.
+Next run: 22 passed, 0 failed.
+Final run: 23 passed, 0 failed after empty-file Unicode handling and additional
+new-arrival color evidence. Earlier logs remain under workspace work/.
+
+LIMITS
+No clean-machine or other Windows-version run was performed.
+Network reconnect, legacy ANSI, BOM-less UTF-16/32, ARM, exhaustive throughput and
+all DPI/screen sizes were not validated. Rules are session-only. Retention and
+polling limitations are documented in README.txt.
