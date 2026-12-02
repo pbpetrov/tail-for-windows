@@ -1,0 +1,8 @@
+**/bin/
+**/obj/
+**/artifacts/
+**/settings.json
+.vs/
+*.user
+*.suo
+tail-checks-*/
