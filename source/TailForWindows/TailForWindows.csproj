@@ -6,7 +6,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <AssemblyName>TailForWindows</AssemblyName>
-    <Version>2.0.2</Version>
+    <Version>2.0.3</Version>
     <ApplicationIcon>TailForWindows.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
   </PropertyGroup>

@@ -3,8 +3,8 @@
            UpgradeCode="{F4139415-D04F-4C68-BDD9-B9ED490C332E}" Scope="perMachine">
     <MajorUpgrade DowngradeErrorMessage="A newer version of Tail for Windows is already installed." />
     <MediaTemplate EmbedCab="yes" />
-    <Icon Id="ProductIcon" SourceFile="TailForWindows/TailForWindows.ico" />
-    <Property Id="ARPPRODUCTICON" Value="ProductIcon" />
+    <Icon Id="TailForWindowsIcon.exe" SourceFile="$(ShortcutIconFile)" />
+    <Property Id="ARPPRODUCTICON" Value="TailForWindowsIcon.exe" />
 
     <StandardDirectory Id="ProgramFiles64Folder">
       <Directory Id="INSTALLFOLDER" Name="Tail for Windows">
@@ -12,7 +12,7 @@
           <File Id="ApplicationExe" Source="$(AppFile)" KeyPath="yes">
             <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder"
                       Name="Tail for Windows" Advertise="yes"
-                      Icon="ProductIcon" WorkingDirectory="INSTALLFOLDER" />
+                      Icon="TailForWindowsIcon.exe" WorkingDirectory="INSTALLFOLDER" />
           </File>
         </Component>
         <Component Id="InstalledMode" Guid="*">

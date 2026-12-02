@@ -1,0 +1,9 @@
+Tail for Windows 2.0.3 validation | 2026-12-02
+35 headless checks passed, zero failed. Self-contained Windows x64 publish succeeded with .NET SDK 10.0.404.
+The WPF check verified that the header image and window title bar use the same icon resource.
+All six executable icon resources match the source ICO bytes. Sizes: 16, 24, 32, 48, 64, and 256 pixels.
+WiX 5.0.2 built the x64 MSI. MSI decompilation confirmed that the Start menu shortcut and Installed apps both reference TailForWindowsIcon.exe. Windows Shell extracted its small and large icons, and all six embedded frames match the source ICO.
+Extracted MSI executable and settings marker both match the original file hashes.
+Executable SHA-256: F44DB36B2E54A8B062ECC7A0B8CCD02489295DFBC97FA25800EAB36754E8B061
+The installed 2.0.2 shortcut points to an extensionless icon stream. A live 2.0.3 upgrade and Start menu walkthrough were not run.
+The local NTFS sparse boundary passed at 17,592,185,978,880 bytes. Actual ReFS maximum remains unverified.

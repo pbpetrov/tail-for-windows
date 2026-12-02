@@ -2,6 +2,10 @@
 
 Each published build has a version tag, release notes, matching source, portable Windows x64 archive and SHA-256 checksums. Changes below describe the shipped builds.
 
+## 2.0.3 — 2026-12-02
+
+- Corrected the icon format for the Start menu shortcut that appeared blank in 2.0.2. The installer now uses a Windows executable icon resource for both the shortcut and Installed apps.
+
 ## 2.0.2 — 2026-12-02
 
 - Replaced the old terminal badge in the main app header with the approved icon and applied it to the Highlight words dialog.

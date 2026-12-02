@@ -4,13 +4,13 @@ A Windows WPF desktop viewer for following text files, including logs, TXT, JSON
 
 ## Download
 
-- [Version 2.0.2 — installer and portable app](https://github.com/pbpetrov/tail-for-windows/releases/tag/v2.0.2)
+- [Version 2.0.3 — installer and portable app](https://github.com/pbpetrov/tail-for-windows/releases/tag/v2.0.3)
 - [Build 2 — version 2.0.0](https://github.com/pbpetrov/tail-for-windows/releases/tag/v2.0.0)
 - [Build 1 — version 1.0.0](https://github.com/pbpetrov/tail-for-windows/releases/tag/v1.0.0)
 
 Each release includes a portable Windows x64 app, the matching source archive and SHA-256 checksums. Extract the portable ZIP and open `app/TailForWindows.exe`. The .NET runtime is included.
 
-Version 2.0.2 also has a Windows x64 MSI. Open the MSI and approve the Windows administrator prompt. Launch Tail for Windows from Start, or uninstall it through **Settings > Apps > Installed apps**. The MSI uses `%ProgramFiles%\Tail for Windows` by default and the app saves each user's settings in `%LOCALAPPDATA%\Tail for Windows`.
+The Windows x64 MSI installs to `%ProgramFiles%\Tail for Windows` by default. Open the MSI and approve the Windows administrator prompt. Launch Tail for Windows from Start, or uninstall it through **Settings > Apps > Installed apps**. The app saves each user's settings in `%LOCALAPPDATA%\Tail for Windows`.
 
 ## Features in build 2
 
