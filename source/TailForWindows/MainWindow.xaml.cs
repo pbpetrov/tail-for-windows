@@ -25,7 +25,7 @@ public partial class MainWindow : Window
     internal int TabCount => sessions.Count;
     internal string SettingsPath => store.Path;
 
-    public MainWindow() : this(System.IO.Path.Combine(AppContext.BaseDirectory, "settings.json")) { }
+    public MainWindow() : this(SettingsStore.DefaultPath(AppContext.BaseDirectory)) { }
     internal MainWindow(string settingsPath)
     {
         store = new SettingsStore(settingsPath);

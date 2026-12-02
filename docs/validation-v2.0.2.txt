@@ -1,0 +1,9 @@
+Tail for Windows 2.0.2 validation | 2026-12-02
+35 headless checks passed, zero failed. Self-contained Windows x64 publish succeeded with .NET SDK 10.0.404.
+The WPF window check measured and arranged the window and confirmed that the visible header image decodes to the same icon URI as the window title bar.
+All six executable icon resources match the source ICO bytes. Sizes: 16, 24, 32, 48, 64, and 256 pixels.
+WiX 5.0.2 built the x64 MSI. Decompilation confirmed the Program Files path and a Start menu shortcut using the product icon.
+Extracted MSI executable and settings marker both match the original file hashes.
+Executable SHA-256: BE43476E6B50A72AA451920D0912AEC0600B1B632CE674BA7DF25B2B653D771B
+A live elevated install and uninstall and a separate visual walkthrough were not run.
+The local NTFS sparse boundary passed at 17,592,185,978,880 bytes. Actual ReFS maximum remains unverified.

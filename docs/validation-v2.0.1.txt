@@ -1,0 +1,9 @@
+Tail for Windows 2.0.1 validation | 2026-12-02
+Build script: 35 headless checks passed, zero failed. Self-contained Windows x64 publish succeeded with .NET SDK 10.0.404.
+The new check confirmed settings stay beside the portable executable and use Local AppData for the installed app.
+All six executable icon resources match the source ICO bytes. Sizes: 16, 24, 32, 48, 64, and 256 pixels.
+WiX 5.0.2 built the x64 MSI. Decompilation confirmed the Program Files path, Start menu shortcut, and product icon.
+Extracted MSI executable and settings marker each match the source payload SHA-256. The portable package uses the same executable.
+Executable SHA-256: 92CB085B78023227ACDDBC596445D87A37F6C98A504D032F26E78ADFB0098B5D
+A live elevated install and uninstall were not run on this machine.
+The local NTFS sparse boundary check passed at 17,592,185,978,880 bytes. Actual ReFS maximum remains unverified.

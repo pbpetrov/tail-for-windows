@@ -1,13 +1,13 @@
 <Window x:Class="TailForWindows.MainWindow"
  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
  xmlns:local="clr-namespace:TailForWindows" Title="Tail for Windows 2" Width="1280" Height="820" MinWidth="980" MinHeight="600"
- Background="#F3F6FA" Foreground="{StaticResource Ink}" FontFamily="Segoe UI" FontSize="13"
+ Icon="TailForWindows.ico" Background="#F3F6FA" Foreground="{StaticResource Ink}" FontFamily="Segoe UI" FontSize="13"
  WindowStartupLocation="CenterScreen" PreviewKeyDown="Window_KeyDown" AllowDrop="True" PreviewDragOver="Window_DragOver" Drop="Window_Drop">
  <DockPanel Margin="16">
   <StackPanel DockPanel.Dock="Top">
    <Grid Margin="0,0,0,12">
     <StackPanel Orientation="Horizontal">
-     <Border Background="#1769D2" CornerRadius="7" Width="38" Height="38" Margin="0,0,12,0"><TextBlock Text="&gt;_" Foreground="White" FontFamily="Consolas" FontSize="20" VerticalAlignment="Center" HorizontalAlignment="Center"/></Border>
+     <Image x:Name="AppHeaderIcon" Source="TailForWindows.ico" Width="38" Height="38" Margin="0,0,12,0"/>
      <StackPanel><TextBlock Text="Tail for Windows" FontSize="21" FontWeight="SemiBold"/><TextBlock Text="Live files · full-file navigation · your saved workspace" FontSize="12" Foreground="{StaticResource Muted}"/></StackPanel>
     </StackPanel>
     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">

@@ -1,0 +1,30 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="Tail for Windows" Manufacturer="pbpetrov" Version="$(Version)"
+           UpgradeCode="{F4139415-D04F-4C68-BDD9-B9ED490C332E}" Scope="perMachine">
+    <MajorUpgrade DowngradeErrorMessage="A newer version of Tail for Windows is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+    <Icon Id="ProductIcon" SourceFile="TailForWindows/TailForWindows.ico" />
+    <Property Id="ARPPRODUCTICON" Value="ProductIcon" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="Tail for Windows">
+        <Component Id="Application" Guid="*">
+          <File Id="ApplicationExe" Source="$(AppFile)" KeyPath="yes">
+            <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder"
+                      Name="Tail for Windows" Advertise="yes"
+                      Icon="ProductIcon" WorkingDirectory="INSTALLFOLDER" />
+          </File>
+        </Component>
+        <Component Id="InstalledMode" Guid="*">
+          <File Source="installer/installed.mode" KeyPath="yes" />
+        </Component>
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+
+    <Feature Id="Main" Title="Tail for Windows">
+      <ComponentRef Id="Application" />
+      <ComponentRef Id="InstalledMode" />
+    </Feature>
+  </Package>
+</Wix>

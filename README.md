@@ -4,10 +4,13 @@ A Windows WPF desktop viewer for following text files, including logs, TXT, JSON
 
 ## Download
 
+- [Version 2.0.2 — installer and portable app](https://github.com/pbpetrov/tail-for-windows/releases/tag/v2.0.2)
 - [Build 2 — version 2.0.0](https://github.com/pbpetrov/tail-for-windows/releases/tag/v2.0.0)
 - [Build 1 — version 1.0.0](https://github.com/pbpetrov/tail-for-windows/releases/tag/v1.0.0)
 
-Each release includes a portable Windows x64 app, the matching source archive and SHA-256 checksums. Extract the portable ZIP and open `app/TailForWindows.exe`; the .NET runtime is included.
+Each release includes a portable Windows x64 app, the matching source archive and SHA-256 checksums. Extract the portable ZIP and open `app/TailForWindows.exe`. The .NET runtime is included.
+
+Version 2.0.2 also has a Windows x64 MSI. Open the MSI and approve the Windows administrator prompt. Launch Tail for Windows from Start, or uninstall it through **Settings > Apps > Installed apps**. The MSI uses `%ProgramFiles%\Tail for Windows` by default and the app saves each user's settings in `%LOCALAPPDATA%\Tail for Windows`.
 
 ## Features in build 2
 
@@ -36,6 +39,8 @@ Use Windows and the .NET SDK selected by `source/global.json`:
 
 The script runs checks headlessly and publishes the portable app under `source/artifacts/app`. The sparse boundary check requires an NTFS test workspace.
 
+To build the MSI after publishing the app, install the [WiX CLI](https://docs.firegiant.com/wix/using-wix/) (version 5.0.2 was used for this build) and run `.\source\build-installer.ps1`. The MSI is written under `source/artifacts`.
+
 ## Version history
 
-Git tags `v1.0.0` and `v2.0.0` identify the matching source for the two published builds. Release notes and `CHANGELOG.md` record features, fixes and validation limits for each build. Published archives are retained unchanged.
+Git tags identify the matching source for published builds. Release notes and `CHANGELOG.md` record features, fixes and validation limits for each build.

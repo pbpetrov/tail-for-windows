@@ -19,6 +19,15 @@ internal sealed class AppSettings
 
 internal sealed class SettingsStore(string path)
 {
+    internal static string DefaultPath(string applicationDirectory)
+    {
+        if (File.Exists(System.IO.Path.Combine(applicationDirectory, "installed.mode")))
+            return System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                "Tail for Windows", "settings.json");
+
+        return System.IO.Path.Combine(applicationDirectory, "settings.json");
+    }
+
     internal string Path { get; } = System.IO.Path.GetFullPath(path);
     internal AppSettings Load()
     {

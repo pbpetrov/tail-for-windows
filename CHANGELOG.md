@@ -2,6 +2,15 @@
 
 Each published build has a version tag, release notes, matching source, portable Windows x64 archive and SHA-256 checksums. Changes below describe the shipped builds.
 
+## 2.0.2 — 2026-12-02
+
+- Replaced the old terminal badge in the main app header with the approved icon and applied it to the Highlight words dialog.
+
+## 2.0.1 — 2026-12-02 (local build)
+
+- Added the Tail for Windows icon to the Windows executable and main window. The cyan T and downward arrow represent following new text, and the colored lines represent word highlighting.
+- Added a Windows x64 MSI that installs under Program Files and registers the Start menu shortcut and uninstall entry. The installed app stores settings per user in Local AppData. The portable ZIP keeps settings beside the executable.
+
 ## 2.0.0 — 2026-12-02
 
 ### Added

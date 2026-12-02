@@ -22,6 +22,15 @@ internal static partial class Program
         var app = new App();
         app.InitializeComponent();
         SynchronizationContext.SetSynchronizationContext(new DispatcherSynchronizationContext(Dispatcher.CurrentDispatcher));
+        Test("Installer uses per-user settings and portable mode keeps local settings", () =>
+        {
+            string directory = Path.Combine(root, "settings-location");
+            Directory.CreateDirectory(directory);
+            Equal(Path.Combine(directory, "settings.json"), SettingsStore.DefaultPath(directory));
+            System.IO.File.WriteAllText(Path.Combine(directory, "installed.mode"), "");
+            Equal(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                "Tail for Windows", "settings.json"), SettingsStore.DefaultPath(directory));
+        });
         Test("Initial last lines, CRLF and no duplicate polling", () =>
         {
             string p = File("initial.txt", "one\r\ntwo\r\nthree\r\n");
@@ -209,6 +218,9 @@ internal static partial class Program
             try
             {
                 window.Measure(new Size(1180, 760)); window.Arrange(new Rect(0, 0, 1180, 760)); window.UpdateLayout();
+                var headerIcon = (Image)window.FindName("AppHeaderIcon");
+                True(headerIcon.Source is System.Windows.Media.Imaging.BitmapSource { PixelWidth: > 0 });
+                Equal(window.Icon.ToString(), headerIcon.Source.ToString());
                 Pump(window.OpenFileAsync(p));
                 Equal(System.IO.File.ReadAllText(p), window.BufferText);
                 var pause = (Button)window.FindName("PauseButton");

@@ -6,8 +6,12 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <AssemblyName>TailForWindows</AssemblyName>
-    <Version>2.0.0</Version>
+    <Version>2.0.2</Version>
+    <ApplicationIcon>TailForWindows.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
   </PropertyGroup>
-  <ItemGroup><InternalsVisibleTo Include="TailForWindows.Checks" /></ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="TailForWindows.Checks" />
+    <Resource Include="TailForWindows.ico" />
+  </ItemGroup>
 </Project>
