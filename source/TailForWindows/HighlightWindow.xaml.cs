@@ -31,6 +31,7 @@ public partial class HighlightWindow : Window
         RulesGrid.SelectedItem = rule;
         RulesGrid.ScrollIntoView(rule);
         RulesGrid.CurrentCell = new DataGridCellInfo(rule, RulesGrid.Columns[0]);
+        RulesGrid.Focus();
         RulesGrid.BeginEdit();
     }
 
@@ -48,6 +49,7 @@ public partial class HighlightWindow : Window
         { Message.Text = "Use one line per phrase, up to 200 characters."; return; }
         if (nonempty.GroupBy(r => r.Word, StringComparer.OrdinalIgnoreCase).Any(g => g.Count() > 1))
         { Message.Text = "Use each word once; matching ignores case."; return; }
+        if (nonempty.Any(r => !WordHighlighter.ValidColor(r.Color))) { Message.Text = "Enter a named color or #RRGGBB, for example #FF3B30."; return; }
         Result = nonempty.Select(r => new HighlightRule(r.Word, r.Color)).ToArray();
         DialogResult = true;
     }

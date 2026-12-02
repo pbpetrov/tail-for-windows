@@ -12,11 +12,7 @@
     <DataGridTextColumn Header="Word or phrase" Binding="{Binding Word, UpdateSourceTrigger=PropertyChanged}" Width="*"/>
     <DataGridTemplateColumn Header="Text color" Width="160">
      <DataGridTemplateColumn.CellTemplate><DataTemplate>
-      <ComboBox ItemsSource="{Binding Palette}" SelectedValuePath="Color" SelectedValue="{Binding Color, UpdateSourceTrigger=PropertyChanged}" Margin="4,2">
-       <ComboBox.ItemTemplate><DataTemplate>
-        <StackPanel Orientation="Horizontal"><Rectangle Width="12" Height="12" Fill="{Binding Color}" Margin="0,0,8,0"/><TextBlock Text="{Binding Name}"/></StackPanel>
-       </DataTemplate></ComboBox.ItemTemplate>
-      </ComboBox>
+      <ComboBox IsEditable="True" ItemsSource="{Binding Palette}" DisplayMemberPath="Color" TextSearch.TextPath="Color" Text="{Binding Color, UpdateSourceTrigger=PropertyChanged}" Margin="4,2" ToolTip="Choose a preset or enter any named color or #RRGGBB"/>
      </DataTemplate></DataGridTemplateColumn.CellTemplate>
     </DataGridTemplateColumn>
    </DataGrid.Columns>

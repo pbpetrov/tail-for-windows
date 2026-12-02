@@ -1,0 +1,93 @@
+TAIL FOR WINDOWS 2.0 - VALIDATION RECORD
+Date: 2026-12-02
+
+Confirmed scope
+Windows WPF desktop application; read-only live tail for text-based files;
+per-word case-insensitive colors; saved settings, multiple tabs, literal/regex
+filtering, full-file page navigation, refresh/display controls, legacy code pages,
+drag/drop and command-line opening, view export and file merging.
+User approved local NTFS sparse validation plus simulated larger offsets, with
+real ReFS maximum explicitly unverified.
+
+Final automated result
+34 passed, 0 failed; no windows shown. See headless-checks.txt for every case.
+Build: zero warnings, zero errors (build.txt). Self-contained x64 publish succeeded
+(publish.txt). source-sha256.txt records the delivered source; SHA256SUMS.txt
+identifies the executable and evidence.
+
+Large-file observations
+Volume: NTFS. Cluster size: 4,096 bytes.
+Largest successful SetLength probe: 17,592,185,978,880 bytes.
+First rejected length: 17,592,185,978,881 bytes.
+Initial .NET rejection: ArgumentOutOfRangeException, HRESULT 0x80131502.
+
+Actual sparse logical bytes   Allocated bytes   Initial tail ms (one sample)
+2,147,483,665                 131,072           440
+4,294,967,313                 262,144           228
+1,099,511,627,776             327,680           214
+17,592,185,978,880            393,216           219
+
+For each size: initial tail near the end, live append, page near the exact end,
+and a fresh tail at the stated length passed content/offset assertions. Appending
+was performed just below each limit, then the fixture was extended to the stated
+length and its final marker verified. The sparse fixture was removed afterward.
+These are real file handles and logical offsets on NTFS, not fully allocated data.
+The timings are individual observations, not throughput benchmarks.
+
+Simulated stream lengths, using the same TailReader.Poll(Stream, identity):
+8 PiB: 9,007,199,254,740,992 bytes
+35 PiB: 39,406,496,739,491,840 bytes
+Signed 64-bit maximum: 9,223,372,036,854,775,807 bytes
+Initial-tail text, unchanged second poll, end-page text, exact cursor position,
+and 50%/100% calculations passed. No corresponding real storage was created.
+The stream boundary checks do not validate the filesystem, device or ReFS file-ID
+API at those capacities. ReFS maximum and larger-cluster NTFS maximum: UNVERIFIED.
+
+Native UI walkthrough
+The packaged WPF app was opened visibly because visual layout and actual dialog
+interaction cannot be established by the headless checks alone.
+Observed: Browse selected two files and opened two tabs; selecting demo.log showed
+11 rows; an error filter showed three rows; entering custom color #12AB34 colored
+uppercase/lowercase matches; Beginning displayed bytes 0-591 and Browsing state;
+End / Follow returned to Following; Wrap and 16-point font were applied.
+Export through the save dialog completed, and an independent filesystem read
+confirmed all 11 exported rows exactly matched the source rows.
+After closing and reopening, both tabs, wrapping, font size and the custom color
+were restored. settings.json was independently read to verify the stored values.
+Drag/drop and the merge selection dialog were not exercised in this walkthrough;
+their implementation is present. Merge byte content/order/cancellation/protection
+and CLI multi-file/filter behavior were checked headlessly.
+
+The full walkthrough used executable SHA256:
+4FEA3055292F5E0E2E5D5C19F0175F054D62DA72D8D9A8B796D3556B547120A1
+Afterward, the merge destination precheck was hardened to display access-denied
+errors instead of letting that exception escape. The final build and all 34
+headless checks passed after this change; the final package is identified by
+SHA256SUMS.txt. The walkthrough evidence covers the unchanged normal UI paths.
+
+Earlier-run disposition
+The first v2 run had 33 passes and one fixture failure: the filesystem rejected
+the upper size probe with ArgumentOutOfRangeException, while the harness expected
+IOException. The harness was corrected to recognize both and locate the boundary.
+The raw first attempt is preserved in evidence/headless-first-attempt.txt.
+The NuGet restore initially could not read the user's protected NuGet.Config;
+existing restored assets supported local build/publish. The delivered build script
+explicitly uses the included NuGet.Config for future restores.
+
+Coverage boundaries
+Find/filter/export apply to displayed rows, not a whole-file scan. Navigation
+uses bounded pages and can split lines. Memory remains proportional to tabs and
+bounded windows, not total file length. Initial tail reads at most 4 MiB; each live
+batch at most 4 MiB; each page at most 256 KiB; retained text per tab at most 20,000
+lines and 2,000,000 UTF-16 characters. No sustained write-rate, network-share,
+every-code-page, or physical petabyte-storage performance claim is supported.
+
+Authoritative filesystem references, accessed 2026-12-02
+https://learn.microsoft.com/en-us/windows-server/storage/file-server/ntfs-overview
+Current NTFS overview documents maxima dependent on cluster size: 16 TB for 4 KB
+clusters, through 8 PB for 2,048 KB clusters on the listed modern Windows versions.
+https://learn.microsoft.com/en-us/windows-server/storage/refs/refs-overview
+ReFS overview documents a maximum file size of 35 PB.
+https://display-tool.com/
+User-supplied example for tail/filter/refresh/CLI/drag-drop/merge capabilities.
+These sources describe their own products/platforms, not validation of this app.

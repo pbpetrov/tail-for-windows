@@ -1,78 +1,115 @@
-TAIL FOR WINDOWS 1.0
-====================
+TAIL FOR WINDOWS 2.0
 
-START
-Open app\TailForWindows.exe. Windows x64. The portable executable includes its .NET runtime.
-No installer or administrator rights are required.
+Start
+Extract the portable ZIP into a folder you can write to, then double-click
+TailForWindows.exe. The Windows x64 package includes its .NET runtime.
+The source package includes the WPF application and headless checks.
 
-USE
-1. Click Browse and select any local text-based file, regardless of its extension.
-2. The view opens at its latest 500 lines and follows new text every 500 ms.
-   Change "Start with" before opening a file to use 100, 500, 1,000 or 5,000 lines.
-3. Pause freezes reading after any current bounded read finishes. Resume catches up
-   with appended text still present in the file.
-4. Auto-scroll follows the bottom. Turn it off to inspect older buffered lines.
-5. Enter text in the search field; Find next / Previous selects its matching line.
-   Search ignores case, wraps within the retained buffer, and disables auto-scroll.
-6. Click Highlight words, then Add word. Double-click the word cell, enter a word or phrase and choose its text
-   color. Add further rows for other colors, then Apply. Existing and newly received
-   text use these rules. Remove selected deletes a rule. Cancel discards edits.
+Open and follow
+Browse accepts multiple files. Each file opens in a tab and continues to follow
+while another tab is selected. Drop files onto the log viewing area to open them.
+The x on a tab closes that monitor. Recent files can be reopened from the menu.
+TXT, LOG, JSON, XML and source-code extensions are treated as text; this is a
+viewer, not a syntax-aware editor. Monitored files are opened read-only.
 
-HIGHLIGHT RULES
-Rules match literal text, ignoring case, including occurrences inside larger words.
-For example, "error" colors ERROR, Error, and errors.
-Each of up to 32 rules has one of eight colors. At the same starting position, the
-longest matching phrase wins. Matches do not span multiple lines.
-Rules are retained for the current app session and across files opened in it.
-They are not saved after closing the app.
+Pause/Resume applies to the selected tab. Resume catches up from its cursor.
+End / Follow reloads the latest tail and turns on auto-scroll. Initial lines
+controls the next open/reload. Refresh controls polling for every tab, from
+100 milliseconds to 30 minutes. Rotation, truncation, changed tail bytes and
+temporary missing/locked files are handled by retrying on the next poll.
 
-SHORTCUTS
-Ctrl+O          Browse
-Ctrl+F          Focus search
-Enter / F3      Find next (Enter while typing in search)
-Shift+F3        Find previous
-Ctrl+C         Copy selected lines
-Ctrl/Shift+click selects multiple lines. Right-click also offers Copy selected lines.
+Word colors
+Highlight words > Add word. Double-click the phrase cell to edit it. Choose a
+preset color or type a named color / #RRGGBB in the color field, then Apply.
+Each phrase has its own color; literal substring matching ignores case.
+Up to 32 rules, 200 characters each. At the same starting position the longest
+phrase wins. Rules apply to every tab and are saved across restarts.
 
-FILE BEHAVIOR AND LIMITS
-- Source files are opened read-only with read/write/delete sharing.
-- UTF-8 is the default. A byte-order mark enables UTF-8, UTF-16 LE/BE or UTF-32 LE/BE.
-  Legacy ANSI encodings and Unicode without a BOM other than UTF-8 are not detected.
-- Files are treated as plain text. JSON, XML and code need not be syntactically valid.
-  This app does not pretty-print, compile or edit them.
-- Initial reads examine at most the final 4 MiB. Very long files may therefore
-  display fewer than the requested initial lines. Subsequent reads use 256 KiB
-  batches. The view retains at most 20,000 lines or 2,000,000 UTF-16 characters.
-  Line numbers refer to the retained buffer, not absolute positions in the file.
-- Missing or locked files show Waiting and are retried. Replaced files are detected
-  using the Windows file identity. Truncation resets the displayed tail.
-- A 64-byte cursor check also detects many in-place truncate-and-regrow operations.
-  An edit confined to earlier bytes, leaving length and cursor bytes unchanged, may
-  not be detected. Reopen the file to reload those edits.
-- Content removed or rotated out before a poll cannot be recovered. Pausing is not
-  an archival capture. Sustained writes faster than the polling reader can lag.
-- Extremely long individual lines can take longer to lay out.
-- One file is followed per window. Start another app instance to follow another file.
-- Network reconnect, legacy encodings and Windows on ARM are not validated here.
+Find and filter
+Find next/Previous (F3/Shift+F3) search the currently displayed rows and wrap.
+Filtering includes matching lines, or excludes them when Exclude matches is
+checked. Apply filter or Enter applies the expression; Clear removes it.
+Regex enables regular expressions for both Find and Filter. Matching ignores
+case. The regex engine rejects lookarounds and backreferences and uses a timeout
+to bound costly expressions. Invalid expressions leave the accepted filter intact.
+Find, filter and Export view operate on the current live buffer or selected page,
+not an automatic scan/export of the entire file. Page fragments can split lines.
 
-SOURCE AND BUILD
-The source folder contains the WPF application and a dependency-free headless check
-runner. A .NET 10 SDK with Windows desktop support is needed to build on Windows.
-From source:
-  dotnet build TailForWindows/TailForWindows.csproj -c Release
-  dotnet run --project TailForWindows.Checks -c Release
-  powershell.exe -NoProfile -ExecutionPolicy Bypass -File build.ps1
+Browse anywhere in a file
+Beginning opens the first page. Next page advances; Previous page follows recent
+navigation history (up to 100 pages), then moves back by a page. Go accepts an
+exact byte offset, such as 4294967296, or a percentage, such as 50%.
+Pages contain up to 256 KiB. Byte positions use 64-bit integers. The page remains
+a snapshot while live following continues in the background; End / Follow returns
+to the live tail. Displayed row numbers are local to the current buffer/page.
 
-build.ps1 runs the checks then creates a self-contained Windows x64 executable under
-source/artifacts/app. The first self-contained build may download Microsoft runtime
-packs from NuGet. No third-party application libraries are used.
+Display and encoding
+Wrap, font family and font size apply immediately and are saved. Auto detects
+UTF-8/UTF-16/UTF-32 BOMs, otherwise it uses UTF-8. For legacy files select an
+encoding name or enter a numeric code page (for example 1252 or 850), then Set.
+Set reloads the selected file and establishes the default for future opens.
+UTF-8, UTF-16 LE/BE and UTF-32 sequential page boundaries are tested. Arbitrary
+byte jumps can start within a character or line. Other legacy multibyte/stateful
+encoding page boundaries have not been validated.
 
-REFERENCE
-The compact file toolbar, wide monospaced view and status area were informed by the
-user-supplied Display Tool example:
-https://display-tool.com/
-https://display-tool.com/displaytool3-help.html
-This is an independent implementation, not a redistributed copy of Display Tool.
+Save and merge
+Export view writes the displayed filtered rows to UTF-8 text with Windows line
+endings, without row numbers or colors. It does not modify the monitored source.
+Merge files concatenates exact bytes in the order returned by the file-selection
+dialog. It does not sort timestamps, insert separators, or convert encodings/BOMs.
+Use compatible input encodings and trailing line breaks when combining text logs.
+Each input's length is captured when that input is opened. Ongoing rewrites are
+not transactionally frozen. Export/merge use a temporary output and publish it
+after completion; cancellation preserves any previous destination. The current
+inputs, monitored paths and settings file cannot be selected as the output.
 
-VALIDATION
-See validation.txt and headless-checks.txt for the exact delivered-build evidence.
+Saved workspace
+settings.json beside the executable stores word colors, open/recent paths,
+refresh interval, font, wrapping, initial line count, auto-scroll and the default
+encoding. The app folder must be writable for persistence. On startup the saved
+paths reopen unless command-line paths were supplied. Per-tab filters, search,
+pause state, page position and per-tab encoding overrides are session state.
+Unreadable/invalid settings are preserved and automatic saving is disabled for
+that session, with a message in the status area.
+
+Command line
+TailForWindows.exe "C:\Logs\server.log" "C:\Logs\worker.json"
+TailForWindows.exe --interval 250 --encoding 1252 --filter "error|warn" --regex "C:\Logs\server.log"
+Options: --interval <100..1800000 milliseconds>, --encoding <name or number>,
+--filter <text>, --regex. Use -- before paths whose names begin with --.
+Ctrl+O opens files, Ctrl+F focuses Find, Ctrl+C copies selected log rows.
+
+Large files and resource limits
+There is no application-imposed total-file-size cap below the signed 64-bit
+file-offset range. The app reads bounded regions instead of loading a whole file.
+Actual limits depend on the filesystem, Windows version, cluster size and access.
+This is not a claim that every Windows filesystem maximum has been tested.
+
+Verified on this machine: NTFS, 4,096-byte clusters, maximum successful sparse
+file length 17,592,185,978,880 bytes (16 TiB minus 64 KiB). One additional byte was
+rejected by Windows. Tail reads, append following and end-page navigation passed.
+Only 393,216 bytes were allocated for the largest sparse fixture; it was deleted.
+
+Microsoft documents up to 8 PB for NTFS with appropriate cluster sizes and 35 PB
+for ReFS. The actual reader passed virtual-stream tests at 8 PiB, 35 PiB and
+9,223,372,036,854,775,807 bytes. These validate offset arithmetic and bounded reads,
+not actual 8 PB NTFS / 35 PB ReFS storage. Real ReFS maximum remains UNVERIFIED.
+Release validation on the build machine: 34 headless checks passed, zero failed.
+
+Initial tail reads at most 4 MiB and then selects the requested last lines.
+Live polls read at most 4 MiB per file; excess appended data is caught up in later
+polls. Each tab retains at most 20,000 lines and 2,000,000 UTF-16 characters.
+Older buffered text is discarded, but remains accessible through page navigation.
+Memory and I/O usage grow with the number of tabs. Very long lines, many colored
+matches and wrapping can increase rendering work. No sustained-ingestion-rate,
+unlimited-tab-count, network-share or full-file export performance guarantee is made.
+Changes outside the cursor's 64-byte anchor can escape rewrite detection when
+the same file is rewritten without shrinking; tailing primarily targets appends.
+
+Build from source
+Use the .NET SDK selected by source/global.json on Windows. Run source/build.ps1.
+It restores dependencies using the supplied NuGet.Config, runs checks headlessly,
+then publishes a self-contained win-x64 executable to source/artifacts/app.
+The full check suite requires an NTFS workspace for its sparse boundary check;
+it creates sparse test fixtures, validates them, and deletes the huge sparse file.
+Ordinary tiny fixtures remain in the temporary test directory printed by the run.

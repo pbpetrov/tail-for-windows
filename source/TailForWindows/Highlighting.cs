@@ -8,11 +8,12 @@ namespace TailForWindows;
 
 public sealed record HighlightRule(string Word, string Color);
 internal sealed record HighlightSpan(int Start, int Length, string Color);
-public sealed record DisplayLine(int Number, string Text, IReadOnlyList<HighlightRule> Rules);
+public sealed record DisplayLine(int Number, string Text, IReadOnlyList<HighlightRule> Rules) { public TextWrapping Wrap { get; init; } = TextWrapping.NoWrap; }
 public sealed record ColorChoice(string Name, string Color);
 
 internal static class WordHighlighter
 {
+    internal static bool ValidColor(string color) { try { return ColorConverter.ConvertFromString(color) is Color; } catch { return false; } }
     internal static readonly ColorChoice[] Palette =
     [
         new("Red", "#B42318"), new("Orange", "#A54100"), new("Gold", "#856300"),

@@ -8,7 +8,7 @@ using System.Windows.Media;
 using System.Windows.Threading;
 using TailForWindows;
 
-internal static class Program
+internal static partial class Program
 {
     private static string root = "";
     private static int passed, failed;
@@ -205,7 +205,7 @@ internal static class Program
         Test("Headless WPF: open, pause, resume, search and rules", () =>
         {
             string p = File("window.log", "INFO ready\nERROR one\nwarning two\nERROR three\n");
-            var window = new MainWindow();
+            var window = new MainWindow(Path.Combine(root, "window-settings.json"));
             try
             {
                 window.Measure(new Size(1180, 760)); window.Arrange(new Rect(0, 0, 1180, 760)); window.UpdateLayout();
@@ -266,6 +266,7 @@ internal static class Program
             }
             finally { dialog.Close(); }
         });
+        ExtendedChecks();
         Console.WriteLine($"RESULT: {passed} passed; {failed} failed. Headless: no windows shown.");
         Console.WriteLine($"Fixture directory: {root}");
         return failed == 0 ? 0 : 1;
